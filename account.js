@@ -19,7 +19,7 @@
     show('acc-signin', !session);
     if (session && !recovering) {
       const { data: p } = await sb.from('profiles').select('username').eq('id', session.user.id).maybeSingle();
-      $('acc-who').textContent = `Connecté en tant que ${p?.username || session.user.email}. Ton adresse e-mail est confirmée : tu peux retourner dans Flying Paper.`;
+      $('acc-who').textContent = `Connecté en tant que ${p?.username || session.user.email}. Ton adresse e-mail est confirmée : tu peux retourner dans Nautilus Launcher.`;
     }
   }
   sb.auth.onAuthStateChange(event => render(event));
@@ -48,7 +48,7 @@
     const pass = $('new-pass');
     if (fieldError(pass, 'new-pass-err', pass.value.length < 8)) { pass.focus(); return; }
     const { error } = await sb.auth.updateUser({ password: pass.value });
-    $('reset-status').textContent = error ? 'Le mot de passe n’a pas été changé. Redemande un lien et réessaie.' : 'Mot de passe changé. Tu peux te connecter dans Flying Paper.';
+    $('reset-status').textContent = error ? 'Le mot de passe n’a pas été changé. Redemande un lien et réessaie.' : 'Mot de passe changé. Tu peux te connecter dans Nautilus Launcher.';
     if (!error) { history.replaceState(null, '', location.pathname); pass.value = ''; }
   });
 
