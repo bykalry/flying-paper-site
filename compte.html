@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Compte Flying Paper : connexion et mot de passe</title>
+<title>Compte Flying Paper : connexion, mot de passe et suppression</title>
 <meta name="description" content="Connecte-toi à ton compte Flying Paper, confirme ton adresse e-mail ou choisis un nouveau mot de passe.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/icon.png" type="image/png">
@@ -57,7 +57,7 @@
     <div class="wrap">
       <div class="account" data-enter>
         <h1 id="acc-h">Ton compte Flying Paper</h1>
-        <p class="t-lead" id="acc-lead">Le compte se crée dans l'app, au premier lancement. Ici, tu peux te connecter ou changer ton mot de passe.</p>
+        <p class="t-lead" id="acc-lead">Le compte se crée dans l'app, au premier lancement. Ici, tu peux te connecter, changer ton mot de passe ou supprimer ton compte.</p>
 
         <!-- Accounts not set up yet (config.js empty) -->
         <p id="acc-off" hidden>Les comptes ne sont pas encore ouverts. Ils arriveront avec une prochaine mise à jour de Nautilus Launcher.</p>
@@ -66,6 +66,13 @@
         <div id="acc-in" hidden>
           <p id="acc-who"></p>
           <div class="btn-row"><button class="btn btn--secondary" type="button" id="acc-out">Se déconnecter</button></div>
+          <form class="form" id="acc-delete" novalidate>
+            <div class="field"><label for="del-word">Pour supprimer ton compte pour toujours, écris SUPPRIMER</label>
+              <input id="del-word" type="text" autocomplete="off" autocapitalize="characters" required aria-describedby="del-word-err">
+              <p class="field__error" id="del-word-err" hidden>Écris SUPPRIMER pour confirmer.</p></div>
+            <div class="btn-row"><button class="btn btn--secondary" type="submit">Supprimer mon compte</button></div>
+            <p class="form__status" role="status" id="del-status"></p>
+          </form>
         </div>
 
         <!-- Sign in -->
@@ -91,6 +98,7 @@
           <div class="btn-row"><button class="btn btn--primary" type="submit">Enregistrer le mot de passe</button></div>
           <p class="form__status" role="status" id="reset-status"></p>
         </form>
+        <p><a class="link" href="confidentialite.html">Ce que garde ton compte</a></p>
       </div>
     </div>
   </section>

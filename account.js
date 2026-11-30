@@ -4,6 +4,8 @@
   const cfg = window.FP_SITE || {};
   const show = (id, on = true) => { $(id).hidden = !on; };
   if (!cfg.supabaseUrl || !cfg.supabaseAnonKey || !window.supabase) { show('acc-off'); return; }
+  // Remembered here because the link's details leave the address as soon as Supabase has read them.
+  let recovering = /type=recovery/.test(location.hash), notice = '';
   const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
 
   const fieldError = (input, errId, bad) => {
@@ -11,18 +13,21 @@
     return bad;
   };
 
-  async function render(event) {
+  async function render() {
     const { data: { session } } = await sb.auth.getSession();
-    const recovering = event === 'PASSWORD_RECOVERY' || /type=recovery/.test(location.hash);
     show('acc-reset', !!session && recovering);
     show('acc-in', !!session && !recovering);
     show('acc-signin', !session);
     if (session && !recovering) {
       const { data: p } = await sb.from('profiles').select('username').eq('id', session.user.id).maybeSingle();
-      $('acc-who').textContent = `Connecté en tant que ${p?.username || session.user.email}. Ton adresse e-mail est confirmée : tu peux retourner dans Nautilus Launcher.`;
+      $('acc-who').textContent = `${notice}Connecté en tant que ${p?.username || session.user.email}. Tu peux retourner dans Nautilus Launcher.`;
     }
   }
-  sb.auth.onAuthStateChange(event => render(event));
+  sb.auth.onAuthStateChange(event => {
+    if (event === 'PASSWORD_RECOVERY') recovering = true;
+    if (event === 'SIGNED_OUT') recovering = false;
+    setTimeout(render); // after this call: Supabase can lock up when asked something during it
+  });
   render();
 
   $('acc-signin').addEventListener('submit', async e => {
@@ -48,9 +53,23 @@
     const pass = $('new-pass');
     if (fieldError(pass, 'new-pass-err', pass.value.length < 8)) { pass.focus(); return; }
     const { error } = await sb.auth.updateUser({ password: pass.value });
-    $('reset-status').textContent = error ? 'Le mot de passe n’a pas été changé. Redemande un lien et réessaie.' : 'Mot de passe changé. Tu peux te connecter dans Nautilus Launcher.';
-    if (!error) { history.replaceState(null, '', location.pathname); pass.value = ''; }
+    $('reset-status').textContent = error ? 'Le mot de passe n’a pas été changé. Redemande un lien et réessaie.' : '';
+    if (error) return;
+    pass.value = ''; recovering = false; notice = 'Mot de passe changé. ';
+    history.replaceState(null, '', location.pathname);
+    render();
   });
 
-  $('acc-out').addEventListener('click', () => sb.auth.signOut());
+  $('acc-out').addEventListener('click', () => { notice = ''; sb.auth.signOut(); });
+
+  $('acc-delete').addEventListener('submit', async e => {
+    e.preventDefault();
+    const word = $('del-word');
+    if (fieldError(word, 'del-word-err', word.value.trim().toUpperCase() !== 'SUPPRIMER')) { word.focus(); return; }
+    const { error } = await sb.rpc('delete_my_account');
+    if (error) { $('del-status').textContent = 'Le compte n’a pas été supprimé. Réessaie dans un instant.'; return; }
+    word.value = ''; $('del-status').textContent = '';
+    await sb.auth.signOut({ scope: 'local' });
+    $('in-status').textContent = 'Ton compte est supprimé.';
+  });
 })();

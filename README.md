@@ -45,11 +45,22 @@ Active les clips, puis appuie sur **Alt+F10** pendant que tu joues pour enregist
 dure de 15 secondes à 2 minutes selon tes réglages, et le raccourci se change. Les clips vont dans
 `Vidéos\Nautilus Launcher`.
 
+- Retrouve-les avec la recherche, le filtre par jeu, le tri et les favoris.
+- Renomme-les, coupe-les, captures-en une image ou copie-les pour les coller dans Discord.
+- Ajoute ta voix avec le micro, si tu le souhaites. Cette option est désactivée au départ.
+
 ![L'onglet Clips, avec le bouton pour activer l'enregistrement](img/app-clips.jpg)
 
-Un petit indicateur en jeu montre si les clips sont actifs et si ton clip est enregistré :
+En jeu, un overlay montre si les clips sont actifs, confirme chaque clip et résume ta partie. Tu choisis sa position.
+Il ne s'affiche pas sur les jeux en plein écran exclusif.
 
-![Indicateur en jeu : clips actifs](img/overlay-rec.jpg) ![Indicateur en jeu : clip enregistré](img/overlay-saved.jpg)
+![Overlay en jeu : clips actifs](img/overlay-rec.jpg) ![Overlay en jeu : clip enregistré](img/overlay-saved.jpg)
+
+### Le mode manette
+
+Appuie sur **F11** ou sur le bouton Menu de ta manette pour parcourir tes jeux et tes clips en plein écran. Les manettes
+Xbox, PlayStation et Nintendo reconnues affichent leurs symboles. Pour les autres manettes détectées par Windows, un
+assistant t'aide à régler les boutons. Ces réglages servent dans Nautilus Launcher, pas dans tes jeux.
 
 ### Tes thèmes
 
@@ -61,7 +72,7 @@ mettre une image ou un GIF en fond.
 ### Et aussi
 - **Amis :** avec un compte Flying Paper, ajoute tes amis par pseudo et vois à quoi ils jouent. Sans compte, tout le
   reste fonctionne.
-- **Discord :** affiche sur ton profil le jeu lancé. Il faut d'abord créer une application Discord ; les étapes sont
+- **Discord :** affiche sur ton profil le jeu ouvert, si l'app peut le suivre. Il faut d'abord créer une application Discord ; les étapes sont
   dans les paramètres.
 - **Découvrir :** les meilleures ventes, les nouveautés et les promos de Steam.
 - **Accès rapide :** l'app reste dans la zone de notification, à côté de l'horloge.
@@ -87,6 +98,8 @@ réglage dans les paramètres.
 - Si tu crées un compte, le service en ligne Supabase garde ton e-mail, ton pseudo, ton avatar, le jeu en cours et
   l'heure de ta dernière connexion. Les autres comptes peuvent voir ton pseudo et ton avatar. Seuls tes amis acceptés
   voient ton jeu en cours et ta dernière connexion.
+- Tu peux supprimer ton compte dans **Paramètres > Compte** ou sur le site. La page
+  [Confidentialité](https://bykalry.github.io/flying-paper-site/confidentialite.html) donne les détails.
 
 ## Le studio Flying Paper
 
