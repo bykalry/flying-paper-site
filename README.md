@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="nautilus/banner.png" alt="Nautilus Launcher : tous tes jeux, un seul lanceur, par Flying Paper">
+  <img src="nautilus/banner-1240.webp" alt="Nautilus Launcher : tous tes jeux, un seul lanceur, par Flying Paper">
 </p>
 
 <p align="center">
@@ -15,7 +15,7 @@ Nautilus Launcher réunit tes jeux Steam, Epic Games et GOG dans une seule fenê
 musique de tes jeux et enregistre tes clips. Il est gratuit et fonctionne sur Windows 10 et 11 (64 bits).
 C'est le premier logiciel du studio **Flying Paper**.
 
-![La bibliothèque de Nautilus Launcher : un jeu sélectionné et les jaquettes des autres jeux](img/app-home.jpg)
+![La bibliothèque de Nautilus Launcher : un jeu sélectionné et les jaquettes des autres jeux](img/app-home.webp)
 
 ## Ce qu'il fait
 
@@ -30,14 +30,14 @@ C'est le premier logiciel du studio **Flying Paper**.
 
 Choisis un pseudo et une photo : l'un des 12 avatars ou ta propre image. Ton profil montre aussi tes jeux les plus joués.
 
-![L'onglet Moi : le profil et les jeux les plus joués](img/app-me.jpg)
+![L'onglet Moi : le profil et les jeux les plus joués](img/app-me.webp)
 
 ### La musique de tes jeux
 
 Choisis un jeu : l'app cherche sa musique sur YouTube et la lit sans ouvrir de navigateur. Tu peux aussi écouter tes
 propres fichiers.
 
-![L'onglet Musique : le lecteur et les jeux de la bibliothèque](img/app-music.jpg)
+![L'onglet Musique : le lecteur et les jeux de la bibliothèque](img/app-music.webp)
 
 ### Tes clips
 
@@ -49,7 +49,7 @@ dure de 15 secondes à 2 minutes selon tes réglages, et le raccourci se change.
 - Renomme-les, coupe-les, captures-en une image ou copie-les pour les coller dans Discord.
 - Ajoute ta voix avec le micro, si tu le souhaites. Cette option est désactivée au départ.
 
-![L'onglet Clips, avec le bouton pour activer l'enregistrement](img/app-clips.jpg)
+![L'onglet Clips, avec le bouton pour activer l'enregistrement](img/app-clips.webp)
 
 En jeu, un overlay montre si les clips sont actifs, confirme chaque clip et résume ta partie. Tu choisis sa position.
 Il ne s'affiche pas sur les jeux en plein écran exclusif.
@@ -67,7 +67,7 @@ assistant t'aide à régler les boutons. Ces réglages servent dans Nautilus Lau
 Six thèmes au choix : Nuit, Océan, Aurore, Forêt, Braise et Graphite. Tu peux aussi changer la couleur d'accent et
 mettre une image ou un GIF en fond.
 
-![L'onglet Thèmes : les six thèmes et la couleur d'accent](img/app-themes.jpg)
+![L'onglet Thèmes : les six thèmes et la couleur d'accent](img/app-themes.webp)
 
 ### Et aussi
 - **Amis :** avec un compte Flying Paper, ajoute tes amis par pseudo et vois à quoi ils jouent. Sans compte, tout le
@@ -78,7 +78,7 @@ mettre une image ou un GIF en fond.
 - **Accès rapide :** l'app reste dans la zone de notification, à côté de l'horloge.
 - **Langues :** français et anglais, selon la langue de Windows.
 
-![Les paramètres : le compte, le profil et le choix de la photo](img/app-settings.jpg)
+![Les paramètres : le compte, le profil et le choix de la photo](img/app-settings.webp)
 
 ## Installation
 
@@ -106,7 +106,8 @@ réglage dans les paramètres.
 <img src="img/icon.png" alt="L'avion en papier, logo de Flying Paper" width="72">
 
 Flying Paper fait des logiciels gratuits pour les joueurs sur Windows. Les nouveautés du studio sont sur
-[son site](https://bykalry.github.io/flying-paper-site/).
+[son site](https://bykalry.github.io/flying-paper-site/). Lis aussi les
+[conditions d'utilisation](https://bykalry.github.io/flying-paper-site/conditions.html).
 
 ---
 

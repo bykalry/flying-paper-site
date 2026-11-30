@@ -3,21 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Flying Paper : studio de logiciels pour joueurs sur Windows</title>
+<title>Flying Paper : logiciels gratuits pour joueurs sur Windows</title>
 <meta name="description" content="Flying Paper fait des logiciels gratuits pour les joueurs sur Windows. Le premier, Nautilus Launcher, réunit tes jeux Steam, Epic Games et GOG.">
+<link rel="canonical" href="https://bykalry.github.io/flying-paper-site/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Flying Paper">
+<meta property="og:url" content="https://bykalry.github.io/flying-paper-site/">
 <meta property="og:title" content="Flying Paper : studio de logiciels pour joueurs">
 <meta property="og:description" content="Des logiciels gratuits pour les joueurs sur Windows, dont Nautilus Launcher.">
 <meta property="og:image" content="https://bykalry.github.io/flying-paper-site/share.jpg">
-<link rel="canonical" href="https://bykalry.github.io/flying-paper-site/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Flying Paper, studio de logiciels pour joueurs, et Nautilus Launcher">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="icon" href="img/flying-paper-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/flying-paper-180.png">
 <meta name="theme-color" content="#0f0f0f">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -32,7 +38,7 @@
   --p-inv-accent: #0f0f0f; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f0f0f; --p-inv-action-ink: #ffffff;
   --font-display: "Instrument Sans", system-ui, sans-serif;
   --font-text: "Instrument Sans", system-ui, sans-serif;
-  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500;
   --display-tracking: -0.028em;
   --display-tracking-xl: -0.036em;
@@ -74,19 +80,19 @@
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Aller au contenu</a>
-    <a class="nav__logo" href="#top" aria-label="Flying Paper, accueil"><img alt="Flying Paper" width="280" height="58" src="img/wordmark-280.png"></a>
+    <a class="nav__logo" href="#top" aria-label="Flying Paper, accueil"><img alt="Flying Paper" width="280" height="58" src="img/wordmark-280.webp"></a>
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item">
         <a class="nav__link" href="#logiciels">Logiciels <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
             <a class="menu-card span-4" href="nautilus/">
-              <div class="panel"><img class="frame__img" alt="La bibliothèque de Nautilus Launcher" style="object-position: 0 0" width="800" height="402" loading="lazy" src="img/app-home-800.jpg"></div>
+              <div class="panel"><img class="frame__img" alt="La bibliothèque de Nautilus Launcher" style="object-position: 0 0" width="800" height="402" loading="lazy" srcset="img/app-home-480.webp 480w, img/app-home-800.webp 800w" sizes="480px" src="img/app-home-800.webp"></div>
               <span class="t-card">Nautilus Launcher</span>
               <span class="t-small muted">Tes jeux, leur musique et tes clips au même endroit</span>
             </a>
             <a class="menu-card span-4" href="compte.html">
-              <div class="panel"><img class="frame__img" alt="Le choix d'un avatar et d'un pseudo" style="object-position: 60% 40%" width="800" height="402" loading="lazy" src="img/app-settings-800.jpg"></div>
+              <div class="panel"><img class="frame__img" alt="Le choix d'un avatar et d'un pseudo" style="object-position: 60% 40%" width="800" height="402" loading="lazy" srcset="img/app-settings-480.webp 480w, img/app-settings-800.webp 800w" sizes="480px" src="img/app-settings-800.webp"></div>
               <span class="t-card">Compte Flying Paper</span>
               <span class="t-small muted">Ton pseudo, ton avatar et tes amis</span>
             </a>
@@ -115,13 +121,13 @@
       </div>
       <div class="ly-collage span-6 start-4" role="img" aria-label="Nautilus Launcher : son logo, sa bibliothèque de jeux et son indicateur de clips">
         <div class="ly-collage__set is-on">
-          <div class="ly-piece" style="left: 0%; top: 6%; width: 100%; height: auto; aspect-ratio: 3 / 1"><img alt="" width="1500" height="500" src="nautilus/banner.png"></div>
-          <div class="ly-piece" style="left: 0%; top: 44%; width: 66%; height: 40%"><img alt="" style="object-position: 0 0" width="800" height="402" src="img/app-home-800.jpg"></div>
-          <div class="ly-piece pill" style="left: 52%; top: 88%; width: 44%; height: 9%"><img alt="" width="454" height="108" src="img/overlay-rec.jpg"></div>
+          <div class="ly-piece" style="left: 0%; top: 6%; width: 100%; height: auto; aspect-ratio: 3 / 1"><img alt="" width="1240" height="413" srcset="nautilus/banner-680.webp 680w, nautilus/banner-1240.webp 1240w" sizes="(max-width: 639px) 90vw, 46vw" src="nautilus/banner-1240.webp"></div>
+          <div class="ly-piece" style="left: 0%; top: 44%; width: 66%; height: 40%"><img alt="" style="object-position: 0 0" width="800" height="402" srcset="img/app-home-480.webp 480w, img/app-home-800.webp 800w" sizes="(max-width: 639px) 68vw, 35vw" src="img/app-home-800.webp"></div>
+          <div class="ly-piece pill" style="left: 40%; top: 88%; width: 44%; height: 9%"><img alt="" width="454" height="108" src="img/overlay-rec.jpg"></div>
         </div>
         <div class="ly-collage__set" aria-hidden="true">
-          <div class="ly-piece" style="left: 0%; top: 6%; width: 100%; height: 50%"><img alt="" style="object-position: 100% 100%" width="800" height="402" src="img/app-music-800.jpg"></div>
-          <div class="ly-piece" style="left: 52%; top: 60%; width: 44%; height: 36%"><img alt="" style="object-position: 70% 20%" width="800" height="402" src="img/app-me-800.jpg"></div>
+          <div class="ly-piece" style="left: 0%; top: 6%; width: 100%; height: 50%"><img alt="" style="object-position: 100% 100%" width="800" height="402" srcset="img/app-music-480.webp 480w, img/app-music-800.webp 800w" sizes="(max-width: 639px) 103vw, 53vw" src="img/app-music-800.webp"></div>
+          <div class="ly-piece" style="left: 52%; top: 60%; width: 44%; height: 36%"><img alt="" style="object-position: 70% 20%" width="800" height="402" srcset="img/app-me-480.webp 480w, img/app-me-800.webp 800w" sizes="(max-width: 639px) 46vw, 23vw" src="img/app-me-800.webp"></div>
         </div>
       </div>
       <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="nautilus/">Découvrir Nautilus Launcher<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
@@ -133,15 +139,15 @@
       <div class="section-head"><h2 id="logiciels-h">Les logiciels du studio</h2></div>
       <div class="grid">
         <article class="card card--row card--open span-8">
-          <div class="product__name"><img alt="" width="256" height="256" src="img/nautilus-icon.png"><h3>Nautilus Launcher</h3></div>
+          <div class="product__name"><img alt="" loading="lazy" width="96" height="96" src="img/nautilus-icon-96.webp"><h3>Nautilus Launcher</h3></div>
           <p>Le lanceur de jeux qui lit tes bibliothèques Steam, Epic Games et GOG, joue la bande-son de chaque jeu et enregistre tes clips avec Alt+F10.</p>
-          <div class="panel"><img class="frame__img" alt="La bibliothèque de Nautilus Launcher avec un jeu sélectionné et ses jaquettes" loading="lazy" style="object-position: 0 0" data-source="client" data-subject="Nautilus Launcher home screen" width="1600" height="803" src="img/app-home.jpg"></div>
-          <p class="product__links"><a class="btn btn--primary" href="https://github.com/bykalry/flying-paper-site/releases/latest" data-download>Télécharger pour Windows</a><a class="link" href="nautilus/">Voir la page du logiciel</a></p>
+          <div class="panel"><img class="frame__img" alt="La bibliothèque de Nautilus Launcher avec un jeu sélectionné et ses jaquettes" loading="lazy" style="object-position: 0 0" data-source="client" data-subject="Nautilus Launcher home screen" width="1600" height="803" srcset="img/app-home-480.webp 480w, img/app-home-800.webp 800w, img/app-home.webp 1600w" sizes="(max-width: 639px) 92vw, 1100px" src="img/app-home-800.webp"></div>
+          <p class="product__links"><a class="link" href="https://github.com/bykalry/flying-paper-site/releases/latest" data-download>Télécharger pour Windows</a><a class="link" href="nautilus/">Voir la page du logiciel</a></p>
         </article>
         <article class="card card--row card--open span-4">
           <h3>Compte Flying Paper</h3>
           <p>Un seul compte pour les logiciels du studio : ton pseudo, ton avatar et tes amis te suivent d'un logiciel à l'autre.</p>
-          <div class="panel"><img class="frame__img" alt="Les avatars proposés dans les paramètres du profil" loading="lazy" style="object-position: 75% 80%" data-source="client" data-subject="Flying Paper account profile" width="800" height="402" src="img/app-settings-800.jpg"></div>
+          <div class="panel"><img class="frame__img" alt="Les avatars proposés dans les paramètres du profil" loading="lazy" style="object-position: 75% 80%" data-source="client" data-subject="Flying Paper account profile" width="800" height="402" srcset="img/app-settings-480.webp 480w, img/app-settings-800.webp 800w" sizes="(max-width: 639px) 92vw, 800px" src="img/app-settings-800.webp"></div>
           <p><a class="link" href="compte.html">Se connecter ou changer de mot de passe</a></p>
         </article>
       </div>
@@ -179,7 +185,7 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <a class="nav__logo footer__logo" href="#top" aria-label="Flying Paper, haut de page"><img alt="Flying Paper" width="280" height="58" src="img/wordmark-280.png"></a>
+          <a class="nav__logo footer__logo" href="#top" aria-label="Flying Paper, haut de page"><img loading="lazy" alt="Flying Paper" width="280" height="58" src="img/wordmark-280.webp"></a>
           <p class="footer__lede">Studio de logiciels gratuits pour les joueurs sur Windows.</p>
         </div>
         <div class="span-3 start-7 footer__col"><h3>Logiciels</h3><ul><li><a href="nautilus/">Nautilus Launcher</a></li></ul></div>
@@ -187,7 +193,11 @@
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Flying Paper. Steam, Epic Games, GOG, Discord et YouTube sont des marques de leurs propriétaires.</span>
-        <a href="confidentialite.html">Confidentialité</a>
+        <nav class="footer__links" aria-label="Informations légales">
+          <a href="confidentialite.html">Confidentialité</a>
+          <a href="conditions.html">Conditions d'utilisation</a>
+          <button type="button" data-cookies hidden>Gérer les cookies</button>
+        </nav>
       </div>
     </div>
   </div>
@@ -198,6 +208,7 @@
 </nav>
 
 <script src="config.js"></script>
+<script src="site.js"></script>
 <script src="download.js"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>

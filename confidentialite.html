@@ -3,16 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Confidentialité : Flying Paper et Nautilus Launcher</title>
-<meta name="description" content="Les données gardées par Nautilus Launcher et le compte Flying Paper, qui les voit et comment les supprimer.">
+<title>Confidentialité et données personnelles : Flying Paper</title>
+<meta name="description" content="Les données gardées par le site, Nautilus Launcher et le compte Flying Paper, pourquoi, qui les voit, combien de temps, et tes droits.">
 <link rel="canonical" href="https://bykalry.github.io/flying-paper-site/confidentialite.html">
-<link rel="icon" href="img/icon.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Flying Paper">
+<meta property="og:url" content="https://bykalry.github.io/flying-paper-site/confidentialite.html">
+<meta property="og:title" content="Confidentialité : Flying Paper et Nautilus Launcher">
+<meta property="og:description" content="Ce que nous gardons, pourquoi, et comment le supprimer.">
+<meta property="og:image" content="https://bykalry.github.io/flying-paper-site/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Flying Paper, studio de logiciels pour joueurs, et Nautilus Launcher">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/flying-paper-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/flying-paper-180.png">
 <meta name="theme-color" content="#0f0f0f">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
@@ -24,16 +35,10 @@
   --p-inv-accent: #0f0f0f; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f0f0f; --p-inv-action-ink: #ffffff;
   --font-display: "Instrument Sans", system-ui, sans-serif;
   --font-text: "Instrument Sans", system-ui, sans-serif;
-  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500; --display-tracking: -0.028em; --display-tracking-xl: -0.036em; --display-stretch: 96%; --ly-scale: 1.04;
 }
 .nav__logo img { height: 26px; width: auto; display: block; }
-.policy { max-width: 68ch; }
-.policy h2 { margin: var(--s-7) 0 var(--s-4); font-size: 26px; line-height: 1.2; }
-.policy p, .policy li { font-size: 17px; line-height: 1.6; }
-.policy ul { margin: var(--s-4) 0; padding-left: 1.2em; list-style: disc; }
-.policy li + li { margin-top: 8px; }
-.policy a { text-decoration: underline; }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 </head>
@@ -41,13 +46,13 @@
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Aller au contenu</a>
-    <a class="nav__logo" href="index.html" aria-label="Flying Paper, accueil"><img  alt="Flying Paper" width="280" height="58" src="img/wordmark-280.png"></a>
+    <a class="nav__logo" href="index.html" aria-label="Flying Paper, accueil"><img alt="Flying Paper" width="280" height="58" src="img/wordmark-280.webp"></a>
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item"><a class="nav__link" href="index.html#logiciels">Logiciels</a></div>
       <div class="nav__item"><a class="nav__link" href="nautilus/">Nautilus Launcher</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="https://github.com/bykalry/flying-paper-site/releases/latest" data-download>Télécharger Nautilus Launcher</a>
+      <a class="btn btn--primary" href="https://github.com/bykalry/flying-paper-site/releases/latest" aria-label="Télécharger Nautilus Launcher" data-download>Télécharger</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -56,48 +61,93 @@
 </header>
 
 <main id="top">
-  <section class="section" aria-labelledby="priv-h">
+  <section class="section" aria-labelledby="page-h">
     <div class="wrap">
       <div class="policy">
-        <h1 id="priv-h">Confidentialité</h1>
-        <p class="t-lead">Cette page explique ce que gardent Nautilus Launcher et le compte Flying Paper. Mise à jour le 30 novembre 2026.</p>
+        <h1 id="page-h">Confidentialité</h1>
+        <p class="t-lead">Cette page explique quelles données nous utilisons sur ce site, dans Nautilus Launcher et pour le compte Flying Paper. Mise à jour le 30 novembre 2026.</p>
+
+        <h2>Qui est responsable</h2>
+        <p>Le studio Flying Paper (compte GitHub « bykalry ») publie ce site et Nautilus Launcher, et décide de l'utilisation des données décrites ici. Pour nous contacter, va à la section <a href="#contact">Tes droits et nous contacter</a>.</p>
 
         <h2>Sans compte</h2>
         <p>Ta bibliothèque, tes réglages, ton temps de jeu et tes clips restent sur ton PC. Nautilus Launcher ne nous les envoie pas.</p>
 
         <h2>Avec un compte</h2>
-        <p>Supabase, le service qui héberge les comptes, garde :</p>
+        <p>Le compte est facultatif. Supabase, le service qui l'héberge, garde :</p>
         <ul>
-          <li>ton adresse e-mail et une version chiffrée de ton mot de passe, pour te connecter ;</li>
-          <li>ton pseudo et ton avatar, visibles par les autres comptes pour qu'ils puissent t'ajouter ;</li>
-          <li>ton jeu en cours et ta dernière connexion, visibles seulement par tes amis acceptés ;</li>
+          <li>ton adresse e-mail et une empreinte sécurisée de ton mot de passe, pour te connecter ;</li>
+          <li>ton pseudo et ton avatar, visibles par les personnes connectées à leur compte pour qu'elles puissent t'ajouter ;</li>
+          <li>ton jeu en cours et l'heure de ta dernière activité, visibles seulement par tes amis acceptés ;</li>
           <li>tes amis et tes demandes d'amis, visibles seulement par les deux personnes concernées ;</li>
-          <li>les dates de création de ton compte et de tes demandes d'amis.</li>
+          <li>les dates de création de ton compte et de tes demandes d'amis ;</li>
+          <li>des informations techniques de connexion, comme l'adresse IP, pour la sécurité.</li>
         </ul>
-        <p>Les clips, le son et l'image de ton écran ne sont jamais envoyés à ton compte. Nous ne vendons pas ces données et nous ne montrons pas de publicité.</p>
+        <p>Les clips, le son et l'image de ton écran ne sont jamais envoyés à ton compte. Nous ne vendons pas tes données et nous n'affichons pas de publicité. Aucune décision automatique n'est prise à partir d'elles.</p>
 
-        <h2>Les autres services</h2>
-        <p>Ces services reçoivent des données techniques, comme ton adresse IP, quand tu les utilises :</p>
+        <h2>Pourquoi nous utilisons ces données</h2>
         <ul>
-          <li>Supabase, pour les comptes ;</li>
-          <li>GitHub, pour ce site, les téléchargements et les mises à jour ;</li>
-          <li>Google Fonts et jsDelivr, pour certains fichiers de ce site ;</li>
-          <li>Steam, pour les images des jeux et l'onglet Découvrir ;</li>
-          <li>YouTube, pour chercher et lire la musique d'un jeu ;</li>
-          <li>Discord reçoit le nom du jeu en cours, seulement si tu actives cette option.</li>
+          <li><strong>Pour te fournir le compte et les amis :</strong> c'est nécessaire au service que tu demandes (exécution du contrat).</li>
+          <li><strong>Pour protéger le site et les comptes :</strong> c'est notre intérêt légitime.</li>
+          <li><strong>Pour compter les visites, si cette fonction est active :</strong> seulement avec ton accord, que tu peux retirer à tout moment.</li>
         </ul>
+
+        <h2>Combien de temps</h2>
+        <ul>
+          <li>Les données du compte sont gardées jusqu'à ce que tu le supprimes. Elles sont alors effacées de la base de données.</li>
+          <li>Les copies de sauvegarde et les journaux techniques de Supabase et de GitHub peuvent rester plus longtemps, selon leurs propres règles.</li>
+          <li>Ton choix sur la mesure des visites est gardé six mois dans ton navigateur.</li>
+        </ul>
+
+        <h2 id="cookies">Cookies et stockage du navigateur</h2>
+        <p>Ce site n'utilise pas de cookie publicitaire. Voici ce qu'il peut garder dans ton navigateur :</p>
+        <ul>
+          <li><strong>Ta connexion :</strong> si tu te connectes sur la page du compte, des informations te permettent de rester connecté. Elles sont nécessaires et s'effacent quand tu te déconnectes.</li>
+          <li><strong>Ton choix sur la mesure des visites :</strong> si nous te le demandons, ta réponse est gardée pour ne pas te reposer la question.</li>
+        </ul>
+        <p data-counter="off">La mesure des visites n'est pas active : il n'y a donc rien à accepter.</p>
+        <p data-counter="on" hidden>Si tu acceptes, GoatCounter compte les pages vues, sans cookie. La page du compte n'est jamais comptée. GoatCounter reçoit l'adresse et le titre de la page. À partir de ton adresse IP et de ton navigateur, il déduit ton pays, ton système et ta langue. Il n'enregistre pas ton adresse IP : un identifiant temporaire reste en mémoire pendant 8 heures au maximum. Ce service est géré depuis l'Irlande, et ses données sont hébergées en Finlande et en Allemagne. Si ton navigateur demande à ne pas être suivi, rien n'est compté, sauf si tu acceptes toi-même.</p>
+        <p><button class="btn btn--secondary" type="button" data-cookies hidden>Gérer les cookies</button></p>
+
+        <h2>Les services que nous utilisons</h2>
+        <p>Ces services peuvent recevoir des données techniques, comme ton adresse IP :</p>
+        <ul>
+          <li><strong>GitHub</strong> héberge ce site, les téléchargements et les mises à jour. Il enregistre l'adresse IP des visiteurs pour la sécurité ;</li>
+          <li><strong>Supabase</strong> héberge les comptes ;</li>
+          <li><strong>Steam</strong> fournit à l'application des images de jeux et l'onglet Découvrir ;</li>
+          <li><strong>YouTube</strong> sert dans l'application à chercher et à lire la musique d'un jeu. Son lecteur peut utiliser ses propres cookies ;</li>
+          <li><strong>Discord</strong> reçoit le nom de ton jeu en cours seulement si tu actives cette option dans l'application.</li>
+        </ul>
+        <p>GitHub est une entreprise américaine, et certains de ces services peuvent traiter des données en dehors de l'Union européenne. Leurs pages de confidentialité expliquent les protections prévues : <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://supabase.com/privacy">Supabase</a>.</p>
+
+        <h2>Si tu as moins de 15 ans</h2>
+        <p>Demande à un parent ou à la personne responsable de toi de lire cette page et de donner son accord avant de créer un compte.</p>
 
         <h2>Supprimer ton compte</h2>
-        <p>Dans l'application, ouvre Paramètres, puis Compte, et choisis « Supprimer mon compte ». Tu peux aussi le faire <a href="compte.html">sur la page du compte</a>. Ton profil, tes amis et tes informations de connexion sont effacés de la base de données. Des copies de sauvegarde ou des journaux techniques peuvent rester un temps chez Supabase. Les fichiers sur ton PC ne sont pas supprimés.</p>
+        <p>Dans l'application, ouvre Paramètres, puis Compte, et choisis « Supprimer mon compte ». Tu peux aussi le faire <a href="compte.html">sur la page du compte</a>. Les fichiers qui sont sur ton PC ne sont pas supprimés.</p>
 
-        <h2>Une question ?</h2>
-        <p>Écris-nous sur <a href="https://github.com/bykalry/flying-paper-site/issues">la page GitHub du projet</a>. Elle est publique : n'y mets ni ton e-mail, ni ton mot de passe, ni d'autres informations personnelles.</p>
+        <h2 id="contact">Tes droits et nous contacter</h2>
+        <p>Tu peux demander à consulter, corriger, supprimer ou récupérer tes données. Tu peux aussi t'opposer à leur utilisation, la faire limiter ou retirer ton accord. Tu peux changer ton pseudo et ton avatar toi-même dans l'application.</p>
+        <p data-contact>Pour une question générale, utilise <a href="https://github.com/bykalry/flying-paper-site/issues">la page GitHub du projet</a>. Elle est publique : n'y mets ni ton e-mail, ni ton mot de passe, ni d'autres informations personnelles.</p>
+        <p>Si tu penses que tes droits ne sont pas respectés, tu peux aussi contacter l'autorité de protection des données de ton pays. En France, c'est <a href="https://www.cnil.fr/fr/plaintes">la CNIL</a>.</p>
       </div>
     </div>
   </section>
 </main>
 
+<footer class="site-foot">
+  <div class="wrap">
+    <nav class="footer__links" aria-label="Informations légales">
+      <a href="./">Flying Paper</a>
+      <a href="./confidentialite.html">Confidentialité</a>
+      <a href="./conditions.html">Conditions d'utilisation</a>
+      <button type="button" data-cookies hidden>Gérer les cookies</button>
+    </nav>
+  </div>
+</footer>
+
 <script src="config.js"></script>
+<script src="site.js"></script>
 <script src="download.js"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
